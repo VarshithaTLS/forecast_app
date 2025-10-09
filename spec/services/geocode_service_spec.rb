@@ -12,7 +12,7 @@ RSpec.describe GeocodeService, type: :service do
             "city" => "Mountain View"
           },
           "geometry" => {
-            "coordinates" => [-122.0832101, 37.3893889]
+            "coordinates" => [ -122.0832101, 37.3893889 ]
           }
         }
       ]
@@ -20,7 +20,6 @@ RSpec.describe GeocodeService, type: :service do
   end
 
   describe ".geocode" do
-   
     context "when input is already a ZIP code" do
       it "returns the zip" do
         result = GeocodeService.geocode(zip)

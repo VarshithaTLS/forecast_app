@@ -10,7 +10,7 @@ RSpec.describe WeatherService, type: :service do
     {
       "name" => "Mountain View",
       "main" => { "temp" => 25, "temp_max" => 27, "temp_min" => 22 },
-      "weather" => [{ "description" => "clear sky" }]
+      "weather" => [ { "description" => "clear sky" } ]
     }
   end
 
@@ -37,7 +37,6 @@ RSpec.describe WeatherService, type: :service do
       result = WeatherService.fetch_from_api()
       expect(result).to be_nil
     end
-    
   end
 
   describe ".get_forecast" do
@@ -50,7 +49,7 @@ RSpec.describe WeatherService, type: :service do
 
     it "returns forecast with API source when lat and lon are given" do
         allow(WeatherService).to receive(:fetch_from_api).and_return(api_response)
-        forecast = WeatherService.get_forecast(lat: lat, lon:lon)
+        forecast = WeatherService.get_forecast(lat: lat, lon: lon)
         expect(forecast).not_to be_nil
     end
 

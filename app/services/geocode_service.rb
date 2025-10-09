@@ -3,7 +3,7 @@ class GeocodeService
   BASE_URL = "https://api.geoapify.com/v1/geocode/search"
 
   def self.geocode(input)
-    # Check if zipcode is given as input 
+    # Check if zipcode is given as input
     if input.match?(/\b\d{5}\b/)
         return { zip: input[/\b\d{5}\b/] }
     end

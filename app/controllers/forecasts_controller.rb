@@ -1,5 +1,4 @@
 class ForecastsController < ApplicationController
-
   def new
   end
 
@@ -27,7 +26,7 @@ class ForecastsController < ApplicationController
     )
     if forecast.nil?
       # Pass an error message to the view
-      render :show, locals: { forecast: forecast, error_message: "Weather not found for '#{input}'. Try again with a valid address."}
+      render :show, locals: { forecast: forecast, error_message: "Weather not found for '#{input}'. Try again with a valid address." }
     else
       render :show, locals: { forecast: forecast, error_message: nil }
     end

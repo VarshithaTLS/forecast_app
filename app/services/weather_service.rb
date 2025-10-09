@@ -1,17 +1,17 @@
 class WeatherService
   include HTTParty
-  base_uri 'https://api.openweathermap.org/data/2.5'
+  base_uri "https://api.openweathermap.org/data/2.5"
 
-  def self.get_forecast(lat: nil, lon: nil, city: nil, zip:nil)
+  def self.get_forecast(lat: nil, lon: nil, city: nil, zip: nil)
     cache_key = if zip
                   "forecast_#{zip}"
-                elsif city
+    elsif city
                   "forecast_#{city.downcase.strip}"
-                elsif lat && lon
+    elsif lat && lon
                   "forecast_#{lat}_#{lon}"
-                else
+    else
                   return nil
-                end
+    end
     # Reads from cache
     forecast = Rails.cache.read(cache_key)
     if forecast
@@ -54,5 +54,4 @@ class WeatherService
     Rails.logger.error("Weather API error: #{e.message}")
     nil
   end
-      
 end
