@@ -1,0 +1,17 @@
+<div style="text-align: center; margin-top: 100px; font-family: Arial, sans-serif;">
+<h2>Weather Forecast</h2>
+
+<%= form_with url: forecast_path, method: :get, local: true do |form| %>
+  <%= form.label :location, "Enter Address or ZIP:",
+          style: "display: block; margin-bottom: 10px;" %>
+  <%= form.text_field :location,
+          placeholder: "e.g. 1600 Amphitheatre Pkwy, Mountain View, CA or 94043",
+          size: 80, required: true,
+          style: "padding: 15px; border-radius: 15px; border: 1px solid #ccc;" %><br><br>
+  <%= form.submit "Get Forecast", style: "padding: 8px 16px; border-radius: 5px; background-color: #bfbfbf; color: white; border: none; cursor: pointer;" %>
+<% end %>
+
+<% if flash[:alert] %>
+  <p style="color:red;"><%= flash[:alert] %></p>
+<% end %>
+</div>
